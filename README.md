@@ -1,20 +1,22 @@
-# System zdalnego monitorowania parametrów maszyn
+# Remote machine monitoring system
 
-Projekt zaliczeniowy z przedmiotu „Języki obiektowe. Java”.
+English | [Polski](README.pl.md)
 
-## Uruchomienie
+Course project for "Object-Oriented Languages. Java".
 
-Wymagany jest Docker z Compose.
+## Running
+
+Docker with Compose is required.
 
 ```bash
 docker compose up --build
 ```
 
-Stan serwera: http://localhost:8080/actuator/health
+Server health: http://localhost:8080/actuator/health
 
-Baza jest dostępna na porcie 5433, aby nie kolidować z lokalnym PostgreSQL. Ustawienia można zmienić, kopiując `.env.example` do `.env`.
+The database is available on port 5433 to avoid a conflict with a local PostgreSQL. Settings can be changed by copying `.env.example` to `.env`.
 
-## Struktura
+## Structure
 
-- `server/` – API w Spring Boot
-- `docs/` – specyfikacja i projekt techniczny
+- `server/` – Spring Boot API
+- `docs/` – specification and technical design ([English](docs/projekt-techniczny-en.md), [Polish](docs/projekt-techniczny.md))

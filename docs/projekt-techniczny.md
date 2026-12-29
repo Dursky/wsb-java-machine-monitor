@@ -106,4 +106,4 @@ Widoki: logowanie, lista maszyn, szczegóły maszyny z wykresami, reguły, alert
 
 Powiadomienia e-mail i SMS, aplikacja mobilna, agregacja i archiwizacja starych pomiarów, pełne przejście na WebFlux.
 
-Kod i nazwy są po angielsku, dokumentacja po polsku.
+Kod i nazwy są po angielsku, dokumentacja po angielsku i po polsku.
