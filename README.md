@@ -16,6 +16,27 @@ Server health: http://localhost:8080/actuator/health
 
 The database is available on port 5433 to avoid a conflict with a local PostgreSQL. Settings can be changed by copying `.env.example` to `.env`.
 
+## Authentication
+
+Registration creates VIEWER accounts. To create an ADMIN account, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 8 characters) in `.env`. Set `JWT_SECRET` (at least 32 bytes) to keep tokens valid across restarts.
+
+```bash
+curl -i http://localhost:8080/api/v1/auth/register -H 'Content-Type: application/json' \
+  -d '{"email":"viewer@example.com","password":"secret-password"}'
+curl -i http://localhost:8080/api/v1/auth/login -H 'Content-Type: application/json' \
+  -d '{"email":"viewer@example.com","password":"secret-password"}'
+```
+
+## Tests
+
+```bash
+docker run --rm -v "$PWD":/build -w /build \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v "$HOME/.m2":/root/.m2 \
+  -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \
+  maven:3.9-eclipse-temurin-25 mvn -B test
+```
+
 ## Structure
 
 - `server/` – Spring Boot API
