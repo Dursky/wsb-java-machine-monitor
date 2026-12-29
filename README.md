@@ -12,7 +12,7 @@ docker compose up --build
 
 Stan serwera: http://localhost:8080/actuator/health
 
-Ustawienia bazy można zmienić, kopiując `.env.example` do `.env`.
+Baza jest dostępna na porcie 5433, aby nie kolidować z lokalnym PostgreSQL. Ustawienia można zmienić, kopiując `.env.example` do `.env`.
 
 ## Struktura
 
