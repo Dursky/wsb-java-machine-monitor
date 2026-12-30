@@ -16,6 +16,20 @@ Server health: http://localhost:8080/actuator/health
 
 The database is available on port 5433 to avoid a conflict with a local PostgreSQL. Settings can be changed by copying `.env.example` to `.env`.
 
+## Web panel
+
+After `docker compose up --build` the panel is at http://localhost:3000 (the interface is in Polish). It shows machines with live readings, history charts with alert thresholds, rules and alerts. Managing them requires the ADMIN role.
+
+For development, with the server running: `cd client && npm ci && npm run dev`.
+
+## Demo
+
+`./scripts/demo.sh` generates random local secrets in `.env`, creates a demo machine and starts the server, panel and agent. The admin password is stored in `.env` as `ADMIN_PASSWORD`.
+
+## API documentation
+
+Swagger UI is at http://localhost:8080/swagger-ui/index.html. With the demo running, `./scripts/screenshots.sh` saves screenshots of the panel and Swagger UI to `docs/screenshots/`.
+
 ## Authentication
 
 Registration creates VIEWER accounts. To create an ADMIN account, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 8 characters) in `.env`. Set `JWT_SECRET` (at least 32 bytes) to keep tokens valid across restarts.
@@ -83,4 +97,5 @@ docker run --rm -v "$PWD":/build -w /build \
 
 - `server/` – Spring Boot API
 - `agent/` – monitoring agent
+- `client/` – React panel
 - `docs/` – specification and technical design ([English](docs/projekt-techniczny-en.md), [Polish](docs/projekt-techniczny.md))

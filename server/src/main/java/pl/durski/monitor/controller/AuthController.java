@@ -1,5 +1,6 @@
 package pl.durski.monitor.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,6 +15,7 @@ import pl.durski.monitor.dto.UserResponse;
 import pl.durski.monitor.service.AuthService;
 
 @RestController
+@SecurityRequirements
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 

@@ -1,5 +1,6 @@
 package pl.durski.monitor.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import java.time.Instant;
 import java.util.List;
@@ -29,6 +30,7 @@ public class MeasurementController {
     }
 
     @PostMapping("/measurements")
+    @SecurityRequirement(name = "agentKey")
     @ResponseStatus(HttpStatus.CREATED)
     public List<MeasurementResponse> record(
             @AuthenticationPrincipal Long machineId, @Valid @RequestBody MeasurementRequest request) {

@@ -32,6 +32,13 @@ class AuthIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
+    void publishesApiDocumentation() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/api/v1/machines']").exists());
+    }
+
+    @Test
     void registersAndLogsIn() throws Exception {
         String body = """
                 {"email":"viewer@example.com","password":"secret-password"}
