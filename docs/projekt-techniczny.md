@@ -59,7 +59,7 @@ Usunięcie maszyny usuwa jej pomiary, reguły i alerty.
 ## 8. Klasy
 
 - Encje: `User`, `Machine`, `Measurement`, `AlertRule`, `Alert`.
-- Serwisy: `AuthService`, `MachineService`, `MeasurementService`, `AlertService`, `LiveStreamService`.
+- Serwisy: `AuthService`, `MachineService`, `MeasurementService`, `AlertRuleService`, `AlertService`, `LiveStreamService`.
 - Agent: interfejs `MetricCollector` z implementacjami `CpuCollector`, `MemoryCollector`, `DiskCollector` oraz `ServerClient`.
 
 ## 9. API REST (`/api/v1`)

@@ -59,7 +59,7 @@ Deleting a machine deletes its measurements, rules and alerts.
 ## 8. Classes
 
 - Entities: `User`, `Machine`, `Measurement`, `AlertRule`, `Alert`.
-- Services: `AuthService`, `MachineService`, `MeasurementService`, `AlertService`, `LiveStreamService`.
+- Services: `AuthService`, `MachineService`, `MeasurementService`, `AlertRuleService`, `AlertService`, `LiveStreamService`.
 - Agent: the `MetricCollector` interface implemented by `CpuCollector`, `MemoryCollector` and `DiskCollector`, plus `ServerClient`.
 
 ## 9. REST API (`/api/v1`)

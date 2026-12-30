@@ -39,6 +39,20 @@ curl -i http://localhost:8080/api/v1/measurements -H "X-Api-Key: $API_KEY" \
 curl -i "http://localhost:8080/api/v1/machines/1/measurements?metric=CPU" -H "Authorization: Bearer $TOKEN"
 ```
 
+## Alerty i strumień na żywo
+
+ADMIN definiuje reguły progowe. Alert otwiera się, gdy pomiar łamie regułę, a zamyka, gdy wartość wraca do normy albo reguła się zmienia. Potwierdzić można tylko otwarty alert. `/api/v1/stream` wysyła zdarzenia `measurement` i `alert` (SSE) do czasu wygaśnięcia tokenu.
+
+```bash
+curl -i http://localhost:8080/api/v1/alert-rules -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"machineId":1,"metricType":"CPU","operator":"GREATER_THAN","threshold":80,"enabled":true}'
+curl -i "http://localhost:8080/api/v1/alerts?status=OPEN" -H "Authorization: Bearer $TOKEN"
+curl -i -X PATCH http://localhost:8080/api/v1/alerts/1 -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d '{"status":"ACKNOWLEDGED"}'
+curl -N http://localhost:8080/api/v1/stream -H "Authorization: Bearer $TOKEN"
+```
+
 ## Testy
 
 ```bash
