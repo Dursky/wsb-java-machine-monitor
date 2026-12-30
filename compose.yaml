@@ -32,5 +32,18 @@ services:
       db:
         condition: service_healthy
 
+  agent:
+    profiles: ["agent"]
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    environment:
+      SERVER_URL: http://server:8080
+      API_KEY: ${AGENT_API_KEY:-}
+      INTERVAL_SECONDS: ${AGENT_INTERVAL_SECONDS:-5}
+    depends_on:
+      - server
+    restart: on-failure
+
 volumes:
   db-data:

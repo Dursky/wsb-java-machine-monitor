@@ -53,6 +53,22 @@ curl -i -X PATCH http://localhost:8080/api/v1/alerts/1 -H "Authorization: Bearer
 curl -N http://localhost:8080/api/v1/stream -H "Authorization: Bearer $TOKEN"
 ```
 
+## Agent
+
+The agent is a plain Java program that sends CPU, memory and disk usage every 5 seconds. Create a machine, put its API key in `.env` as `AGENT_API_KEY` and start:
+
+```bash
+docker compose --profile agent up --build
+```
+
+In a container the agent reports what Docker sees, not the whole computer. To monitor the host itself, run the jar with Java 25 (`mvn -pl agent -am package`):
+
+```bash
+API_KEY=... SERVER_URL=http://localhost:8080 java -jar agent/target/agent.jar
+```
+
+`INTERVAL_SECONDS` and `DISK_PATH` are optional. On macOS the directly run agent overstates memory usage, because the JVM does not count reclaimable memory as free.
+
 ## Tests
 
 ```bash
@@ -66,4 +82,5 @@ docker run --rm -v "$PWD":/build -w /build \
 ## Structure
 
 - `server/` – Spring Boot API
+- `agent/` – monitoring agent
 - `docs/` – specification and technical design ([English](docs/projekt-techniczny-en.md), [Polish](docs/projekt-techniczny.md))

@@ -22,5 +22,6 @@
 
     <modules>
         <module>server</module>
+        <module>agent</module>
     </modules>
 </project>
