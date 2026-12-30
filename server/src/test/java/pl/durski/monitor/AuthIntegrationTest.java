@@ -48,7 +48,7 @@ class AuthIntegrationTest {
         String token = JsonPath.read(response, "$.accessToken");
 
         mockMvc.perform(get("/api/v1/machines").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk());
     }
 
     @Test

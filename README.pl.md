@@ -27,6 +27,18 @@ curl -i http://localhost:8080/api/v1/auth/login -H 'Content-Type: application/js
   -d '{"email":"viewer@example.com","password":"secret-password"}'
 ```
 
+## Maszyny i pomiary
+
+ADMIN tworzy maszynę i jednorazowo dostaje klucz API agenta. Agent wysyła pomiary z tym kluczem w nagłówku `X-Api-Key`. Historia obejmuje domyślnie ostatnie 24 godziny (`from` i `to` w formacie ISO-8601) i zwraca najwyżej 1000 najnowszych punktów.
+
+```bash
+curl -i http://localhost:8080/api/v1/machines -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d '{"name":"laptop","hostname":"laptop.local"}'
+curl -i http://localhost:8080/api/v1/measurements -H "X-Api-Key: $API_KEY" \
+  -H 'Content-Type: application/json' -d '{"samples":[{"metricType":"CPU","value":42.5}]}'
+curl -i "http://localhost:8080/api/v1/machines/1/measurements?metric=CPU" -H "Authorization: Bearer $TOKEN"
+```
+
 ## Testy
 
 ```bash
